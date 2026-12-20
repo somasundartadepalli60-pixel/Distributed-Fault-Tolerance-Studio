@@ -1,0 +1,43 @@
+.plan-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, .75fr);
+    gap: 20px;
+}
+.plan-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.plan-controls h2 { margin: 0 auto 0 0; }
+.plan-layout select, #inspect {
+    width: 100%;
+    padding: 8px;
+    background: white;
+    border: 1px solid #c7d3df;
+    border-radius: 7px;
+    color: #16283a;
+}
+.plan-layout .check {
+    display: flex;
+    align-items: center;
+}
+.plan-layout .check input { width: auto; }
+#chart { display: grid; gap: 12px; }
+.chart-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) minmax(90px, 2fr) 85px;
+    gap: 12px;
+    align-items: center;
+}
+.chart-bar {
+    height: 18px;
+    width: 100%;
+    accent-color: #156b9b;
+}
+.chart-row strong { text-align: right; font-size: 13px; }
+#failures { overflow-wrap: anywhere; }
+#message { min-height: 1.5em; }
+@media (max-width: 760px) {
+    .plan-layout { grid-template-columns: 1fr; }
+}

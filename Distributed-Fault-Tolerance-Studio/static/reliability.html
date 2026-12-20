@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FaultLab | Reliability analysis</title>
+    <link rel="stylesheet" href="/static/topology.css">
+    <link rel="stylesheet" href="/static/reliability.css">
+    <script defer src="/static/reliability.js"></script>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Reliability analysis</h1>
+        <p>Build coherent system graphs, inspect failure combinations and compare availability models.</p>
+    </div>
+    <nav><a href="/">Original simulator</a> · <a href="/eventlab">Event simulator</a> · <a href="/incidents">Incident response</a> · <a href="/planner">Capacity planning</a></nav>
+</header>
+<main>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="workspace">
+        <section class="panel">
+            <h2>System configuration</h2>
+            <label>Model JSON<textarea id="model" rows="22" spellcheck="false"></textarea></label>
+            <button id="example">Load example</button>
+        </section>
+        <section class="panel">
+            <h2>Analysis settings</h2>
+            <label>Probability interpretation
+                <select id="mode">
+                    <option value="steady">Steady-state availability</option>
+                    <option value="transient">Availability at mission end</option>
+                    <option value="mission">No-failure component survival</option>
+                </select>
+            </label>
+            <label>Maximum cut size
+                <select id="order">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                </select>
+            </label>
+            <button id="analyze">Calculate reliability</button>
+            <p>Exact enumeration is used for small models. Larger models use Monte Carlo estimates. Planned maintenance is modeled separately in the mission simulation.</p>
+            <h3>Repairable mission</h3>
+            <button id="mission">Simulate mission</button>
+            <h3>Failure-rate sensitivity</h3>
+            <label>Component or common cause<select id="component"></select></label>
+            <label>Rate multipliers<input id="factors" value="0.25, 0.5, 1, 2, 4"></label>
+            <button id="sweep">Run sensitivity analysis</button>
+        </section>
+    </div>
+    <section class="panel" id="analysis" hidden>
+        <div class="heading"><h2>Analytic results</h2><button data-export="analysis">Export</button></div>
+        <div id="metrics" class="metrics"></div>
+        <h3>System graph</h3><div id="gates" class="gategrid"></div>
+        <h3>Component importance</h3><div id="importance"></div>
+        <h3>Minimal failure combinations</h3><div id="cuts" class="scroll"></div>
+        <p id="cutNote"></p>
+    </section>
+    <section class="panel" id="missionResults" hidden>
+        <div class="heading"><h2>Mission simulation</h2><button data-export="mission">Export</button></div>
+        <div id="missionMetrics" class="metrics"></div>
+        <canvas id="missionChart" width="950" height="200" aria-label="Mission uptime and outage windows"></canvas>
+        <h3>Outage periods</h3><div class="scroll" id="outages"></div>
+        <h3>Transitions</h3><div class="scroll" id="missionEvents"></div>
+    </section>
+    <section class="panel" id="sweepResults" hidden>
+        <div class="heading"><h2>Failure-rate sensitivity</h2><button data-export="sweep">Export</button></div>
+        <canvas id="sweepChart" width="950" height="240" aria-label="System availability over failure-rate multipliers"></canvas>
+        <div class="scroll" id="sweepTable"></div>
+    </section>
+</main>
+</body>
+</html>

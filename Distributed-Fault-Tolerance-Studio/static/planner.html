@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FaultLab | Capacity planning</title>
+    <link rel="stylesheet" href="/static/topology.css">
+    <link rel="stylesheet" href="/static/planner.css">
+    <script defer src="/static/planner.js"></script>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Capacity planning</h1>
+        <p>Compare resource configurations under the same workloads, faults and objectives.</p>
+    </div>
+    <nav><a href="/">Simulator</a> · <a href="/eventlab">Event laboratory</a> · <a href="/incidents">Incident response</a></nav>
+</header>
+<main>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section class="panel">
+        <div class="plan-controls">
+            <h2>Study configuration</h2>
+            <button id="example">Load example</button>
+            <button id="validate">Validate plan</button>
+            <button id="execute">Run study</button>
+            <button id="downloadPlan">Export configuration</button>
+        </div>
+        <div class="plan-layout">
+            <label>Study JSON<textarea id="plan" rows="27" spellcheck="false"></textarea></label>
+            <div>
+                <h3>Candidate editor</h3>
+                <p>Apply a named policy variant to the configured service. The original experiment remains unchanged.</p>
+                <form id="candidate">
+                    <label>Candidate name<input name="name" required maxlength="80"></label>
+                    <label>Service<select name="service" id="service"></select></label>
+                    <label>Workers per replica<input name="workers" type="number" min="1" max="24" placeholder="Unchanged"></label>
+                    <label>Initial replicas<input name="replicas" type="number" min="1" max="8" placeholder="Unchanged"></label>
+                    <label>Maximum queue<input name="queue" type="number" min="0" max="250" placeholder="Unchanged"></label>
+                    <label>Replica cost per hour<input name="replicaCost" type="number" min="0" max="100" step=".01" value=".1"></label>
+                    <label>Worker cost per hour<input name="workerCost" type="number" min="0" max="100" step=".01" value=".02"></label>
+                    <label class="check"><input name="fixed" type="checkbox"> Disable autoscaling</label>
+                    <button>Add candidate</button>
+                </form>
+                <label>Remove variant<select id="variant"></select></label>
+                <button id="remove">Remove selected variant</button>
+            </div>
+        </div>
+        <div id="preview"></div>
+    </section>
+    <section class="panel" id="report" hidden>
+        <div class="plan-controls">
+            <h2>Study results</h2>
+            <button id="downloadResults">Export report JSON</button>
+            <button id="downloadCsv">Export run CSV</button>
+        </div>
+        <div id="overview" class="metrics"></div>
+        <h3>Candidate ranking</h3>
+        <div id="ranking" class="scroll"></div>
+        <h3>Cost and worst-case availability</h3>
+        <div id="chart"></div>
+        <h3>Load sensitivity</h3>
+        <div id="loads" class="scroll"></div>
+        <h3>Individual runs</h3>
+        <label>Inspect candidate<select id="inspect"></select></label>
+        <div id="runs" class="scroll"></div>
+        <h3>Service pressure across runs</h3>
+        <div id="pressure" class="scroll"></div>
+        <div id="failures"></div>
+        <p id="costBasis"></p>
+    </section>
+</main>
+</body>
+</html>

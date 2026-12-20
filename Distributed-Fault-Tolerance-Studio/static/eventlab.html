@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FaultLab | Discrete-event laboratory</title>
+<link rel="stylesheet" href="/static/topology.css">
+<link rel="stylesheet" href="/static/eventlab.css">
+<script defer src="/static/eventlab.js"></script>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Discrete-event laboratory</h1>
+        <p>Examine queues, circuit breakers, retries, timeouts and scaling.</p>
+    </div>
+    <nav><a href="/">Original simulator</a> · <a href="/topology">Topology lab</a> · <a href="/reliability">Reliability analysis</a> · <a href="/incidents">Incident response</a> · <a href="/planner">Capacity planning</a></nav>
+</header>
+<main>
+    <p id="status" role="status" aria-live="polite">Loading…</p>
+    <div class="workspace">
+        <section class="panel">
+            <h2>Workload setup</h2>
+            <label>Experiment name<input id="label" maxlength="100"></label>
+            <label>Configuration <textarea id="configuration" rows="17" spellcheck="false"></textarea></label>
+            <div class="actions">
+                <button id="example">Load example</button>
+                <button id="preview">Run preview</button>
+                <button id="save">Save experiment</button>
+                <button id="update" disabled>Update experiment</button>
+                <button id="policies">Compare routing</button>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>Saved experiments</h2>
+            <div class="items" id="experiments"></div>
+            <h2>Run history</h2>
+            <p>Choose two or more saved runs to compare.</p>
+            <div class="items" id="runs"></div>
+            <button id="compare">Compare saved runs</button>
+        </section>
+    </div>
+    <section id="results" class="panel" hidden>
+        <div class="heading">
+            <h2>Experiment results</h2>
+            <button id="download">Export JSON</button>
+        </div>
+        <div id="metrics" class="metrics"></div>
+        <h3>Request completion</h3>
+        <canvas id="outcomes" width="950" height="250" aria-label="Cumulative successful and failed requests"></canvas>
+        <h3>Service capacity</h3>
+        <label>Service<select id="service"></select></label>
+        <canvas id="capacity" width="950" height="250" aria-label="Active requests, queued requests and online replicas"></canvas>
+        <h3>Flow breakdown</h3>
+        <div class="scroll" id="flows"></div>
+        <h3>Replica outcomes and circuit breaker transitions</h3>
+        <div class="scroll" id="replicas"></div>
+        <h3>Scaling and fault timeline</h3>
+        <div class="scroll" id="events"></div>
+        <h3>Inspect a request trace</h3>
+        <label>Request<select id="trace"></select></label>
+        <div class="scroll" id="traceEvents"></div>
+    </section>
+    <section id="comparison" class="panel" hidden>
+        <h2>Comparison</h2>
+        <div class="scroll" id="comparisonTable"></div>
+    </section>
+</main>
+</body>
+</html>

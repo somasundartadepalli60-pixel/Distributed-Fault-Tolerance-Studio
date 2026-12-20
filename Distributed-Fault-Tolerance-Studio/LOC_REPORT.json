@@ -1,0 +1,296 @@
+{
+  "status": "Physical application-source LOC target met",
+  "target_application_loc": 5000,
+  "application_loc": 5008,
+  "test_loc": 418,
+  "total_source_loc": 5426,
+  "normalized_application_loc": 4695,
+  "tests_passed": 1529,
+  "duplication_percent": 0.0,
+  "duplicate_window_occurrences": 0,
+  "duplication_method": "Redundant exact six consecutive normalized nonblank/non-comment-prefix line windows divided by normalized application lines; not semantic clone detection.",
+  "count_method": "Physical lines of Python, HTML, CSS and JavaScript; excludes tests, shared test helper, scenario data, docs and generated assets.",
+  "consolidation": "Original repeated generated test functions consolidated into a data-driven test loader; original behavior retained. New capacity studies call the event simulator directly; incident UI reuses topology stylesheet.",
+  "per_file": {
+    "app.py": {
+      "category": "application",
+      "lines": 76,
+      "normalized_nonblank_noncomment_prefix_lines": 76
+    },
+    "engine.py": {
+      "category": "application",
+      "lines": 20,
+      "normalized_nonblank_noncomment_prefix_lines": 19
+    },
+    "faultlab/__init__.py": {
+      "category": "application",
+      "lines": 0,
+      "normalized_nonblank_noncomment_prefix_lines": 0
+    },
+    "faultlab/analysis.py": {
+      "category": "application",
+      "lines": 100,
+      "normalized_nonblank_noncomment_prefix_lines": 95
+    },
+    "faultlab/api.py": {
+      "category": "application",
+      "lines": 127,
+      "normalized_nonblank_noncomment_prefix_lines": 106
+    },
+    "faultlab/eventlab/__init__.py": {
+      "category": "application",
+      "lines": 0,
+      "normalized_nonblank_noncomment_prefix_lines": 0
+    },
+    "faultlab/eventlab/api.py": {
+      "category": "application",
+      "lines": 99,
+      "normalized_nonblank_noncomment_prefix_lines": 78
+    },
+    "faultlab/eventlab/core.py": {
+      "category": "application",
+      "lines": 50,
+      "normalized_nonblank_noncomment_prefix_lines": 43
+    },
+    "faultlab/eventlab/metrics.py": {
+      "category": "application",
+      "lines": 90,
+      "normalized_nonblank_noncomment_prefix_lines": 86
+    },
+    "faultlab/eventlab/model.py": {
+      "category": "application",
+      "lines": 163,
+      "normalized_nonblank_noncomment_prefix_lines": 152
+    },
+    "faultlab/eventlab/runtime.py": {
+      "category": "application",
+      "lines": 203,
+      "normalized_nonblank_noncomment_prefix_lines": 179
+    },
+    "faultlab/eventlab/simulator.py": {
+      "category": "application",
+      "lines": 329,
+      "normalized_nonblank_noncomment_prefix_lines": 305
+    },
+    "faultlab/eventlab/store.py": {
+      "category": "application",
+      "lines": 113,
+      "normalized_nonblank_noncomment_prefix_lines": 101
+    },
+    "faultlab/incidents/__init__.py": {
+      "category": "application",
+      "lines": 0,
+      "normalized_nonblank_noncomment_prefix_lines": 0
+    },
+    "faultlab/incidents/api.py": {
+      "category": "application",
+      "lines": 67,
+      "normalized_nonblank_noncomment_prefix_lines": 53
+    },
+    "faultlab/incidents/model.py": {
+      "category": "application",
+      "lines": 54,
+      "normalized_nonblank_noncomment_prefix_lines": 44
+    },
+    "faultlab/incidents/store.py": {
+      "category": "application",
+      "lines": 203,
+      "normalized_nonblank_noncomment_prefix_lines": 181
+    },
+    "faultlab/model.py": {
+      "category": "application",
+      "lines": 148,
+      "normalized_nonblank_noncomment_prefix_lines": 135
+    },
+    "faultlab/planner/__init__.py": {
+      "category": "application",
+      "lines": 0,
+      "normalized_nonblank_noncomment_prefix_lines": 0
+    },
+    "faultlab/planner/analysis.py": {
+      "category": "application",
+      "lines": 213,
+      "normalized_nonblank_noncomment_prefix_lines": 202
+    },
+    "faultlab/planner/api.py": {
+      "category": "application",
+      "lines": 44,
+      "normalized_nonblank_noncomment_prefix_lines": 38
+    },
+    "faultlab/planner/model.py": {
+      "category": "application",
+      "lines": 70,
+      "normalized_nonblank_noncomment_prefix_lines": 65
+    },
+    "faultlab/reliability/__init__.py": {
+      "category": "application",
+      "lines": 0,
+      "normalized_nonblank_noncomment_prefix_lines": 0
+    },
+    "faultlab/reliability/analytic.py": {
+      "category": "application",
+      "lines": 140,
+      "normalized_nonblank_noncomment_prefix_lines": 127
+    },
+    "faultlab/reliability/api.py": {
+      "category": "application",
+      "lines": 56,
+      "normalized_nonblank_noncomment_prefix_lines": 47
+    },
+    "faultlab/reliability/graph.py": {
+      "category": "application",
+      "lines": 88,
+      "normalized_nonblank_noncomment_prefix_lines": 82
+    },
+    "faultlab/reliability/mission.py": {
+      "category": "application",
+      "lines": 127,
+      "normalized_nonblank_noncomment_prefix_lines": 116
+    },
+    "faultlab/reliability/model.py": {
+      "category": "application",
+      "lines": 111,
+      "normalized_nonblank_noncomment_prefix_lines": 103
+    },
+    "faultlab/report.py": {
+      "category": "application",
+      "lines": 71,
+      "normalized_nonblank_noncomment_prefix_lines": 67
+    },
+    "faultlab/runner.py": {
+      "category": "application",
+      "lines": 202,
+      "normalized_nonblank_noncomment_prefix_lines": 190
+    },
+    "faultlab/store.py": {
+      "category": "application",
+      "lines": 134,
+      "normalized_nonblank_noncomment_prefix_lines": 119
+    },
+    "faultlab/topology.py": {
+      "category": "application",
+      "lines": 95,
+      "normalized_nonblank_noncomment_prefix_lines": 86
+    },
+    "static/app.js": {
+      "category": "application",
+      "lines": 17,
+      "normalized_nonblank_noncomment_prefix_lines": 17
+    },
+    "static/eventlab.css": {
+      "category": "application",
+      "lines": 28,
+      "normalized_nonblank_noncomment_prefix_lines": 21
+    },
+    "static/eventlab.html": {
+      "category": "application",
+      "lines": 70,
+      "normalized_nonblank_noncomment_prefix_lines": 70
+    },
+    "static/eventlab.js": {
+      "category": "application",
+      "lines": 251,
+      "normalized_nonblank_noncomment_prefix_lines": 250
+    },
+    "static/incidents.css": {
+      "category": "application",
+      "lines": 76,
+      "normalized_nonblank_noncomment_prefix_lines": 76
+    },
+    "static/incidents.html": {
+      "category": "application",
+      "lines": 107,
+      "normalized_nonblank_noncomment_prefix_lines": 107
+    },
+    "static/incidents.js": {
+      "category": "application",
+      "lines": 211,
+      "normalized_nonblank_noncomment_prefix_lines": 211
+    },
+    "static/index.html": {
+      "category": "application",
+      "lines": 7,
+      "normalized_nonblank_noncomment_prefix_lines": 7
+    },
+    "static/planner.css": {
+      "category": "application",
+      "lines": 43,
+      "normalized_nonblank_noncomment_prefix_lines": 40
+    },
+    "static/planner.html": {
+      "category": "application",
+      "lines": 74,
+      "normalized_nonblank_noncomment_prefix_lines": 74
+    },
+    "static/planner.js": {
+      "category": "application",
+      "lines": 218,
+      "normalized_nonblank_noncomment_prefix_lines": 218
+    },
+    "static/reliability.css": {
+      "category": "application",
+      "lines": 43,
+      "normalized_nonblank_noncomment_prefix_lines": 42
+    },
+    "static/reliability.html": {
+      "category": "application",
+      "lines": 76,
+      "normalized_nonblank_noncomment_prefix_lines": 76
+    },
+    "static/reliability.js": {
+      "category": "application",
+      "lines": 209,
+      "normalized_nonblank_noncomment_prefix_lines": 209
+    },
+    "static/style.css": {
+      "category": "application",
+      "lines": 1,
+      "normalized_nonblank_noncomment_prefix_lines": 1
+    },
+    "static/topology.css": {
+      "category": "application",
+      "lines": 82,
+      "normalized_nonblank_noncomment_prefix_lines": 79
+    },
+    "static/topology.html": {
+      "category": "application",
+      "lines": 52,
+      "normalized_nonblank_noncomment_prefix_lines": 52
+    },
+    "static/topology.js": {
+      "category": "application",
+      "lines": 250,
+      "normalized_nonblank_noncomment_prefix_lines": 250
+    },
+    "studio_shared/__init__.py": {
+      "category": "test",
+      "lines": 1,
+      "normalized_nonblank_noncomment_prefix_lines": 1
+    },
+    "studio_shared/test_loader.py": {
+      "category": "test",
+      "lines": 35,
+      "normalized_nonblank_noncomment_prefix_lines": 32
+    },
+    "tests/test_analysis.py": {
+      "category": "test",
+      "lines": 23,
+      "normalized_nonblank_noncomment_prefix_lines": 20
+    },
+    "tests/test_consolidated.py": {
+      "category": "test",
+      "lines": 67,
+      "normalized_nonblank_noncomment_prefix_lines": 60
+    },
+    "tests/test_expansion.py": {
+      "category": "test",
+      "lines": 183,
+      "normalized_nonblank_noncomment_prefix_lines": 162
+    },
+    "tests/test_topology.py": {
+      "category": "test",
+      "lines": 109,
+      "normalized_nonblank_noncomment_prefix_lines": 97
+    }
+  }
+}

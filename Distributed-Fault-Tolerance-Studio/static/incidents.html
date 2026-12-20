@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FaultLab | Incident response</title>
+    <link rel="stylesheet" href="/static/topology.css">
+    <link rel="stylesheet" href="/static/incidents.css">
+    <script defer src="/static/incidents.js"></script>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Incident response</h1>
+        <p>Document simulated outages, coordinate corrective actions and review recovery.</p>
+    </div>
+    <nav><a href="/">Simulator</a> · <a href="/eventlab">Event laboratory</a> · <a href="/reliability">Reliability</a> · <a href="/planner">Capacity planning</a></nav>
+</header>
+<main>
+    <p id="notification" role="status" aria-live="polite"></p>
+    <section class="panel">
+        <h2>Response metrics</h2>
+        <div id="stats" class="metrics"></div>
+    </section>
+    <div class="incident-layout">
+        <aside>
+            <section class="panel">
+                <h2>Report an incident</h2>
+                <form id="create">
+                    <label>Title<input name="title" required maxlength="120"></label>
+                    <label>Affected service<input name="service" required maxlength="80"></label>
+                    <label>Severity
+                        <select name="severity">
+                            <option>medium</option><option>critical</option><option>high</option><option>low</option>
+                        </select>
+                    </label>
+                    <label>Impact<textarea name="impact" required maxlength="2000" rows="4"></textarea></label>
+                    <label>Simulation evidence<select name="result_id" id="results"><option value="">None</option></select></label>
+                    <button type="submit">Create incident</button>
+                </form>
+            </section>
+            <section class="panel">
+                <h2>Incident register</h2>
+                <label>Filter incidents<input id="search" placeholder="Search service or title"></label>
+                <label>Status
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option>detected</option><option>acknowledged</option><option>mitigating</option>
+                        <option>resolved</option><option>reviewed</option>
+                    </select>
+                </label>
+                <div id="register" class="register"></div>
+            </section>
+        </aside>
+        <article>
+            <section class="panel" id="empty"><h2>No incident selected</h2><p>Create or select an incident to manage its timeline.</p></section>
+            <div id="detail" hidden>
+                <section class="panel">
+                    <div class="incident-heading">
+                        <div><h2 id="title"></h2><p id="subtitle"></p></div>
+                        <button id="export">Export JSON</button>
+                        <button id="remove">Delete</button>
+                    </div>
+                    <p id="impact" class="preserve"></p>
+                    <div id="evidence" class="evidence" hidden></div>
+                    <div id="times" class="metrics"></div>
+                    <form id="transition">
+                        <label>Next status<select required name="status" id="nextStatus"></select></label>
+                        <label>Transition justification<textarea required name="note" maxlength="2000"></textarea></label>
+                        <button>Update status</button>
+                    </form>
+                </section>
+                <section class="panel">
+                    <h2>Incident timeline</h2>
+                    <ol id="timeline" class="timeline"></ol>
+                    <form id="note">
+                        <label>Category<select name="category"><option>observation</option><option>decision</option><option>communication</option><option>experiment</option></select></label>
+                        <label>Notes<textarea name="note" required maxlength="2000" rows="3"></textarea></label>
+                        <button>Add timeline entry</button>
+                    </form>
+                </section>
+                <section class="panel">
+                    <h2>Corrective actions</h2>
+                    <div id="actions"></div>
+                    <form id="action">
+                        <label>Action<input required name="title" maxlength="200"></label>
+                        <label>Assignee<input required name="assignee" maxlength="100"></label>
+                        <label>Due in hours<input required name="due_hours" type="number" min="1" max="8760" value="24"></label>
+                        <button>Assign corrective action</button>
+                    </form>
+                </section>
+                <section class="panel" id="reviewPanel" hidden>
+                    <h2>Postmortem</h2>
+                    <form id="review">
+                        <label>Root cause<textarea required name="cause" maxlength="4000"></textarea></label>
+                        <label>Prevention plan<textarea required name="prevention" maxlength="4000"></textarea></label>
+                        <label>Lessons learned<textarea required name="lessons" maxlength="4000"></textarea></label>
+                        <button>Publish review</button>
+                    </form>
+                    <div id="published"></div>
+                </section>
+            </div>
+        </article>
+    </div>
+</main>
+</body>
+</html>

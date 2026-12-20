@@ -1,0 +1,28 @@
+#configuration {
+    min-height: 340px;
+}
+#service,#trace {
+    max-width: 380px;
+}
+select {
+    font: inherit;
+    padding: 8px;
+    border-radius: 7px;
+    border: 1px solid #c7d3df;
+    background: white;
+    color: inherit;
+}
+#preview,#save {
+    background: #156b9b;
+    color: white;
+}
+#comparisonTable tr:hover,
+#traceEvents tr:hover {
+    background: #f1f7fc;
+}
+#outcomes,#capacity {
+    max-height: 320px;
+}
+#results .scroll {
+    margin-bottom: 14px;
+}

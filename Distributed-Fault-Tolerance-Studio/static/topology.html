@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FaultLab | Topology laboratory</title>
+<link rel="stylesheet" href="/static/topology.css">
+<script defer src="/static/topology.js"></script>
+</head>
+<body>
+<header>
+  <div><h1>Topology laboratory</h1><p>Observe a distributed service under regional failures and capacity pressure.</p></div>
+  <nav><a href="/">Original simulator</a> · <a href="/eventlab">Event simulation</a> · <a href="/incidents">Incident response</a> · <a href="/planner">Capacity planning</a></nav>
+</header>
+<main>
+  <p id="status" role="status" aria-live="polite">Loading…</p>
+  <div class="workspace">
+    <section class="panel">
+      <h2>Experiment configuration</h2>
+      <label>Scenario name<input id="label" maxlength="100"></label>
+      <label>Configuration JSON<textarea id="configuration" rows="18" spellcheck="false"></textarea></label>
+      <div class="actions"><button id="example">Load example</button><button id="preview">Preview</button><button id="diagnostics">Failure-domain analysis</button><button id="study">Compare routing (5 seeds)</button><button id="save">Save new</button><button id="update" disabled>Update selected</button></div>
+    </section>
+    <section class="panel">
+      <h2>Saved scenarios</h2>
+      <div id="scenarios" class="items"></div>
+      <h2>Saved runs</h2>
+      <p>Select two to eight runs to compare.</p>
+      <div id="runs" class="items"></div>
+      <button id="compare">Compare selected</button>
+    </section>
+  </div>
+  <section class="panel" id="results" hidden>
+    <div class="heading"><h2>Experiment result</h2><button id="export">Export JSON</button></div>
+    <div id="metrics" class="metrics"></div>
+    <div class="heading"><h3>Network state</h3><output id="tickLabel"></output></div>
+    <canvas id="network" width="900" height="300" aria-label="Simulated locations and network links"></canvas>
+    <div class="actions"><button id="previous">Previous</button><button id="play">Play</button><button id="next">Next</button><input type="range" id="tick" min="1" max="1" value="1" aria-label="Simulation round"></div>
+    <p id="events"></p>
+    <div id="replicas" class="replicas"></div>
+    <h3>Workload outcomes</h3>
+    <canvas id="timeline" width="900" height="230" aria-label="Successful and failed requests per round"></canvas>
+    <h3>Incident windows</h3><div id="incidents" class="scroll"></div>
+    <h3>Recommendations</h3><ul id="recommendations"></ul>
+    <h3>Service outcomes</h3><div id="services" class="scroll"></div>
+    <h3>Sample request traces</h3><div id="traces" class="scroll"></div>
+  </section>
+  <section class="panel" id="research" hidden><h2 id="researchTitle"></h2><div id="researchTable" class="scroll"></div><p id="researchNote"></p></section>
+  <section class="panel" id="comparison" hidden><h2>Saved run comparison</h2><div id="comparisonTable" class="scroll"></div></section>
+</main>
+</body>
+</html>

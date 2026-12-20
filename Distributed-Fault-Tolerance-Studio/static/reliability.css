@@ -1,0 +1,43 @@
+select {
+    font: inherit;
+    border: 1px solid #c8d4df;
+    padding: 9px;
+    border-radius: 7px;
+    color: inherit;
+    background: #fff;
+}
+.gategrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 12px;
+}
+.gate {
+    padding: 12px;
+    border: 1px solid #cfdde9;
+    background: #f7fafc;
+    border-radius: 9px;
+}
+.gate strong {
+    display: block;
+    margin-bottom: 5px;
+}
+.gate small {
+    color: #64748b;
+}
+.importance-row {
+    display: grid;
+    grid-template-columns: minmax(100px,1fr) 2fr minmax(80px,auto);
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+    font-size: 13px;
+}
+.importance-row progress {
+    width: 100%;
+    height: 18px;
+    accent-color: #156b9b;
+}
+#analyze {
+    color: white;
+    background: #156b9b;
+}
